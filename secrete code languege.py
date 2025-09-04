@@ -1,17 +1,31 @@
                       #Secrete Code Languege
 #coding
+import random
+import string
+while True:
+    user=input("Enter the text: ")
+    option=int(input("Enter the option '0' for encode and '1' decode: "))
 
-user=input("Type that you want to send: ")
-letters=list(user)
-i=0
-for i in range(len(user)):
-    i=i+1
-if(i==3 or i>3):
-    char=letters.pop()
-    letters.insert(0, char)
-    letters="".join(letters)
-    alpha={"a","b","c","d","e","f","g"}
-    reversedtext=letters[::-1]
-    print(reversedtext)
-
-    
+    random_string = ""
+    character_pool = string.ascii_letters
+    random_unique_letters = random.sample(character_pool, k=3)
+    random_char="".join(random_unique_letters)
+    random_unique_letters2 = random.sample(character_pool, k=3)
+    random_char2="".join(random_unique_letters2)
+    try:
+        lenuser=int(len(user))
+        if lenuser>=3:
+            if option==0:
+                newword=user[1:]+user[0]
+                newword=random_char+newword+random_char2
+                print(f"Encoded:{newword}")
+            elif option==1:
+                trimmed = user[3:-3]
+                newword = trimmed[-1] + trimmed[:-1]
+                print(f"Decoded:{newword}")
+            else:
+                print("Invalid option")    
+        else:
+            print(user[-1:1])
+    except:
+        print("This can't be decoded.")
